@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: false
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+application:
+  security:
+    jwt:
+      secret-key: dGhpcy1pcy1hLXZlcnktc2VjdXJlLWJhc2U2NC1zZWNyZXQta2V5LWZvci10aGUtZW5nbGlzaC1wbGF0Zm9ybS1hcHAtMjAyNg==
+      access-token-expiration-ms: 900000
+      refresh-token-expiration-ms: 604800000
+      refresh-token-cookie-name: english_platform_refresh_token
+  ai:
+    gemini:
+      api-key: ""
+      tts-cache-dir: ./target/test-tts-cache
+
+management:
+  health:
+    redis:
+      enabled: false
+

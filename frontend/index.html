@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070E0B" />
+    <meta name="description" content="SPEC — Plataforma cinematográfica e determinística de domínio do inglês baseada em SLA, FSRS v4, Voz Neural Gemini e histórias interativas." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SPEC — Domine o Inglês com Cinema Vivo & Inteligência Pedagógica" />
+    <meta property="og:description" content="Lições estruturadas A1–B2, English Adventures em tela cheia, revisão FSRS v4 e Professor IA com Voz Neural." />
+    <meta property="og:image" content="/images/adventures/covers/adv-missing-witness.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SPEC — Learning Intelligence Platform" />
+    <meta name="twitter:description" content="Fluência real em inglês sem tradução mental — com motor determinístico LIE, FSRS v4 e histórias cinematográficas." />
+    <title>SPEC — Domine o Inglês Através de Cinema Vivo &amp; Inteligência Pedagógica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function() {
+        try {
+          const saved = localStorage.getItem('spec-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F6F3EC] dark:bg-[#070E0B] text-[#14251E] dark:text-[#F4F5F0] font-sans antialiased selection:bg-[#E5A93C]/25 selection:text-[#14251E] dark:selection:text-[#F4F5F0] min-h-[100dvh] transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

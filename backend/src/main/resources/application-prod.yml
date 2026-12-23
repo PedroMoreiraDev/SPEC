@@ -1,0 +1,82 @@
+# ============================================================================
+# SPEC PLATFORM — PERFIL DE PRODUÇÃO BLINDADO (FAIL-FAST, ZERO SEGREDOS DEFAULT)
+# Otimizado para Deploy Gratuito (Neon PostgreSQL 16 + Render 512MB + Vercel)
+# Ativar com: SPRING_PROFILES_ACTIVE=prod
+# ============================================================================
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+      idle-timeout: 30000
+      max-lifetime: 600000
+      connection-timeout: 15000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+
+  data:
+    redis:
+      repositories:
+        enabled: ${REDIS_ENABLED:false}
+
+# Desabilita Swagger / OpenAPI em produção para não expor mapa da API a scanners
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    redis:
+      enabled: ${REDIS_ENABLED:false}
+
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET_KEY}
+      access-token-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+      refresh-token-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+      refresh-token-cookie-name: english_platform_refresh_token
+    cookie:
+      secure: ${COOKIE_SECURE:true}
+      same-site: ${COOKIE_SAME_SITE:Lax}
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS}
+    rate-limit:
+      enabled: true
+      max-attempts: 20
+      window-seconds: 300
+    expose-dev-reset-token: false
+    hsts-enabled: true

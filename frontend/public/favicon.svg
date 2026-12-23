@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13261F"/>
+      <stop offset="100%" stop-color="#070E0B"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D58E"/>
+      <stop offset="50%" stop-color="#E5A93C"/>
+      <stop offset="100%" stop-color="#B87F1E"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <path d="M32 7L53 15V31C53 44.5 43.9 53.6 32 57.5C20.1 53.6 11 44.5 11 31V15L32 7Z" stroke="url(#brass)" stroke-width="2.4" fill="#0E1A15"/>
+  <path d="M38.5 23.2C36.8 21.4 34.4 20.5 31.6 20.5C27.2 20.5 24.4 22.8 24.4 25.9C24.4 29.1 27.1 30.5 31.8 31.6L34.3 32.2C37.2 32.9 38.6 34.1 38.6 36.2C38.6 38.9 36.1 40.9 32.1 40.9C28.8 40.9 26.2 39.6 24.4 37.5L22.1 40.2C24.4 42.9 27.9 44.4 32.2 44.4C38.3 44.4 42.5 41.1 42.5 36.1C42.5 32.2 40.1 29.9 35.1 28.7L32.6 28.1C29.7 27.4 28.3 26.5 28.3 24.8C28.3 23.1 29.9 21.9 32.3 21.9C34.4 21.9 36.3 22.7 37.6 24.1L38.5 23.2Z" fill="url(#brass)"/>
+  <circle cx="32" cy="14" r="2.2" fill="#49B58C"/>
+</svg>

@@ -1,0 +1,66 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/english_platform_dev;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: false
+
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+# JWT & Security Configuration
+application:
+  security:
+    jwt:
+      secret-key: dGhpcy1pcy1hLXZlcnktc2VjdXJlLWJhc2U2NC1zZWNyZXQta2V5LWZvci10aGUtZW5nbGlzaC1wbGF0Zm9ybS1hcHAtMjAyNg==
+      access-token-expiration-ms: 900000 # 15 minutes
+      refresh-token-expiration-ms: 604800000 # 7 days
+      refresh-token-cookie-name: english_platform_refresh_token
+    cookie:
+      secure: false
+      same-site: Lax
+    rate-limit:
+      enabled: true
+      max-attempts: 30
+      window-seconds: 300
+    expose-dev-reset-token: true
+    hsts-enabled: false
+    cors:
+      allowed-origins: http://localhost:5180,http://localhost:5173,http://localhost:3000
+
+  ai:
+    provider: ${AI_PROVIDER:gemini}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+      llm-model: ${GEMINI_LLM_MODEL:gemini-3.5-flash-lite}
+      stt-model: ${GEMINI_STT_MODEL:gemini-3.5-flash-lite}
+      tts-model: ${GEMINI_TTS_MODEL:gemini-2.5-flash-preview-tts}
+      default-voice: ${GEMINI_TTS_VOICE:Kore}
+      connect-timeout-ms: 5000
+      read-timeout-ms: 25000
+      tts-cache-dir: ./data/tts-cache
+      tts-cache-max-memory-entries: 150
+
+management:
+  health:
+    redis:
+      enabled: false
+

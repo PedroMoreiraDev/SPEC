@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Production / Build outputs
+backend/target/
+frontend/dist/
+frontend/build/
+target/
+dist/
+build/
+
+# Environment and Secrets (NUNCA versionar segredos reais!)
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.crt
+backend/src/main/resources/application-local.yml
+backend/src/main/resources/application-local.properties
+
+# Local Databases, Caches and Runtime Data
+data/
+backend/data/
+*.mv.db
+*.trace.db
+tts-cache/
+
+# IDE and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+.project
+.settings/
+.classpath
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and runtime artifacts
+*.log
+hs_err_pid*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.ag-kit-backups/
