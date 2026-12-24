@@ -35,11 +35,10 @@ services:
       - key: TTS_CACHE_DIR
         value: /tmp/tts-cache
       # Segredos inseridos exclusivamente no painel criptografado do Render:
-      - key: SPRING_DATASOURCE_URL
+      # Basta colar DATABASE_URL (pooled) e DATABASE_URL_UNPOOLED (direct p/ Flyway) do Neon!
+      - key: DATABASE_URL
         sync: false
-      - key: SPRING_DATASOURCE_USERNAME
-        sync: false
-      - key: SPRING_DATASOURCE_PASSWORD
+      - key: DATABASE_URL_UNPOOLED
         sync: false
       - key: JWT_SECRET_KEY
         sync: false

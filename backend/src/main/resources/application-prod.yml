@@ -35,6 +35,8 @@ spring:
   flyway:
     enabled: true
     baseline-on-migrate: false
+    connect-retries: 3
+    connect-retries-interval: 5
 
   data:
     redis:

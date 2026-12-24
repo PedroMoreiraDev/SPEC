@@ -34,8 +34,20 @@ public class CurriculumDataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        dropStaleStepTypeCheckConstraints();
+        if (isH2Database()) {
+            dropStaleStepTypeCheckConstraints();
+        }
         syncOfficialCurriculum();
+    }
+
+    private boolean isH2Database() {
+        try {
+            String product = jdbcTemplate.execute((java.sql.Connection conn) ->
+                    conn.getMetaData().getDatabaseProductName());
+            return product != null && product.toUpperCase().contains("H2");
+        } catch (Exception ex) {
+            return false;
+        }
     }
 
     private void dropStaleStepTypeCheckConstraints() {

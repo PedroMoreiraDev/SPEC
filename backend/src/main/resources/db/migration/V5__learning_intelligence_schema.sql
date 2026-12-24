@@ -64,7 +64,7 @@ CREATE TABLE student_mastery_records (
     status VARCHAR(30) NOT NULL DEFAULT 'NOT_EVALUATED', -- 'NOT_EVALUATED', 'INSUFFICIENT_EVIDENCE', 'IN_PROGRESS', 'STRUGGLING', 'MASTERED'
     last_evaluated_at TIMESTAMP WITH TIME ZONE,
     version BIGINT NOT NULL DEFAULT 0, -- Controle de concorrência com Locking Otimista
-    CONSTRAINT uq_student_competence UNIQUE (student_profile_id, competence_id),
+    CONSTRAINT uq_student_mastery_competence UNIQUE (student_profile_id, competence_id),
     CONSTRAINT chk_mastery_score CHECK (mastery_score IS NULL OR (mastery_score >= 0.0 AND mastery_score <= 1.0)),
     CONSTRAINT chk_mastery_confidence CHECK (confidence_score >= 0.0 AND confidence_score <= 1.0),
     CONSTRAINT chk_mastery_status CHECK (status IN ('NOT_EVALUATED', 'INSUFFICIENT_EVIDENCE', 'IN_PROGRESS', 'STRUGGLING', 'MASTERED'))
