@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://SUBSTITUA-PELA-URL-DO-RENDER.onrender.com/api/:path*"
+      "destination": "https://spec-backend-api.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
